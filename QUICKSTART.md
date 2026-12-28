@@ -4,7 +4,7 @@ RedBlueSkills provides playbooks for compatible coding agents. The CLI installs
 instructions and prints assessment prompts; the agent needs the tools, permissions,
 and target access to execute them. A report is not guaranteed within a fixed time.
 
-As checked on 2026-09-19, npm publication is pending. Use the source checkout below.
+The npm package is not published yet. Install from source as shown below.
 
 > ⚠️ **One rule before anything else.** Only run these skills against systems you
 > own or have **written permission** to test, and only to defend systems you
@@ -25,10 +25,10 @@ As checked on 2026-09-19, npm publication is pending. Use the source checkout be
 
 ## Step 1 — Install from source
 
-The current website reflects PR #24. From a working directory:
+From a working directory:
 
 ```bash
-git clone --branch codex/clean-site-unscoped-package https://github.com/praneeth132006/RedBlueSkills.git
+git clone https://github.com/praneeth132006/RedBlueSkills.git
 cd RedBlueSkills
 node bin/cli.js init --dest /path/to/your/project/.claude/skills/redblueskills
 ```

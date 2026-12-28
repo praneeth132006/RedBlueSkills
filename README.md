@@ -1,6 +1,6 @@
 # RedBlueSkills
 
-**Paired security playbooks for coding agents — explicit risk labels, validation metadata, and documented test limits.**
+**138 security playbooks for AI coding agents. Every attack comes with its defense.**
 
 [![Validate](https://github.com/praneeth132006/RedBlueSkills/actions/workflows/validate.yml/badge.svg)](https://github.com/praneeth132006/RedBlueSkills/actions/workflows/validate.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
@@ -9,6 +9,18 @@
 [![Pairs](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/praneeth132006/RedBlueSkills/main/site/badges/pairs.json)](INDEX.md)
 [![npm](https://img.shields.io/badge/npm-redblueskills-c4362a)](https://www.npmjs.com/package/redblueskills)
 
+Tell Claude Code "attack my application" and it reviews the code in your project, then writes up what it found with the file and line. Each of the 69 attack skills is linked to a defense skill that detects or fixes the same problem.
+
+```bash
+git clone https://github.com/praneeth132006/RedBlueSkills.git
+cd RedBlueSkills
+node bin/cli.js init --dest /path/to/your/project/.claude/skills/redblueskills
+```
+
+Then open your agent in that project and say `attack my application`. It asks you to confirm you're allowed to test the app before it starts.
+
+Covers web apps, APIs, cloud, CI/CD, mobile, networks and LLM apps. 73 of the 138 skills have been run against a named test target, and [INDEX.md](INDEX.md) shows which ones.
+
 <!-- STATS:BEGIN -->
 | skills | red↔blue pairs | validation stamps | catalog surfaces |
 |:--:|:--:|:--:|:--:|
@@ -16,14 +28,6 @@
 
 <sub>Counts generated from `catalog.json` by `tools/build_catalog.py` — never hand-edited. CI fails if this table drifts.</sub>
 <!-- STATS:END -->
-
-RedBlueSkills is a library of [Claude Agent Skills](https://docs.claude.com/en/docs/agents/skills) —
-`SKILL.md` packages an AI agent (or a human) can load to actually *perform*
-security work: recon, exploitation for authorized assessments, detection
-engineering, hardening, threat hunting, and incident response.
-
-It is built to be **used inside CI, SOCs, and pentest workflows**, not just read.
-That means four things most "awesome-security" lists don't give you:
 
 | Principle | What it means here |
 |---|---|
@@ -146,11 +150,10 @@ See [`docs/provenance.md`](docs/provenance.md) for the full verification walkthr
 
 ## Install into your agent from source
 
-As checked on 2026-09-19, `redblueskills` is **not published on npm**. The current
-website reflects the development branch in PR #24. Install those playbooks from source:
+`redblueskills` is not published on npm yet, so install it from source:
 
 ```bash
-git clone --branch codex/clean-site-unscoped-package https://github.com/praneeth132006/RedBlueSkills.git
+git clone https://github.com/praneeth132006/RedBlueSkills.git
 cd RedBlueSkills
 node bin/cli.js init
 node bin/cli.js verify
